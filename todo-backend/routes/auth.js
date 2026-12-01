@@ -37,7 +37,6 @@ router.post("/", async (req, res) => {
 });
 
 router.get("/protected", authenticateToken, (req, res) => {
-  if (!req.user) return res.status(401).json({ error: "Unauthorized" });
   res.status(201).json({ message: "Authorized", user: req.user });
 });
 

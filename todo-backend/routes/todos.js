@@ -1,10 +1,12 @@
 const router = require("express").Router();
 const { Todo, User } = require("../models");
+const authenticateToken = require("../middleware/authenticateToken");
 
 // GET all todos
-router.get("/", async (req, res, next) => {
+router.get("/", authenticateToken, async (req, res, next) => {
   try {
     const todos = await Todo.findAll({
+      where: { userId: req.user.id },
       include: {
         model: User,
         attributes: ["id", "name", "username"],
