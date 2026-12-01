@@ -23,6 +23,7 @@ router.get("/:id", async (req, res, next) => {
   try {
     const todo = await Todo.findByPk(req.params.id, {
       include: {
+        model: User,
         attributes: ["id", "name", "username"],
       },
     });
